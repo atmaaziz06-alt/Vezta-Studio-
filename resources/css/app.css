@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Brand Vezta Studio */
+    --color-navy: #121A2B;
+    --color-charcoal: #2B3445;
+    --color-champagne: #C6A76E;
+    --color-ivory: #F5F3EE;
+
+    --color-navy-light: #1E2A42;
+    --color-navy-dark: #0C1220;
+    --color-champagne-light: #D4BC8A;
+    --color-champagne-dark: #A88C52;
+    --color-ivory-dark: #E8E5DD;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes float-blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.08); }
+    66% { transform: translate(-25px, 25px) scale(0.94); }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw-line {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes emblem-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(14px, -22px) rotate(5deg); }
+    50% { transform: translate(-10px, -10px) rotate(-4deg); }
+    75% { transform: translate(12px, 16px) rotate(3deg); }
+}
+
+/* ---------- Utilities ---------- */
+.animate-float-blob {
+    animation: float-blob 12s ease-in-out infinite;
+}
+.animate-float-blob-slow {
+    animation: float-blob 18s ease-in-out infinite reverse;
+}
+.animate-fade-up {
+    animation: fade-up 0.8s ease both;
+}
+.animate-pulse-soft {
+    animation: pulse-soft 2.4s ease-in-out infinite;
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(198, 167, 110, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(198, 167, 110, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 55%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-blob,
+    .animate-float-blob-slow,
+    .animate-pulse-soft {
+        animation: none;
+    }
+    [style*="emblem-drift"] {
+        animation: none !important;
+    }
+}
