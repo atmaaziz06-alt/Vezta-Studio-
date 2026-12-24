@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Placeholder foto Rafli">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2A42" />
+      <stop offset="100%" stop-color="#0C1220" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)" />
+  <circle cx="200" cy="150" r="70" fill="#C6A76E" opacity="0.25" />
+  <path d="M60 400 C60 290 340 290 340 400 Z" fill="#C6A76E" opacity="0.3" />
+  <text x="200" y="330" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="48" font-weight="700" fill="#F5F3EE">Rafli</text>
+  <text x="200" y="362" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="3" fill="#C6A76E">DESAIN &amp; LOGO</text>
+</svg>

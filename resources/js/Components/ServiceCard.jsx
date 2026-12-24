@@ -92,7 +92,7 @@ export default function ServiceCard({ cat, portfolioCount, index = 0, ctaLabel =
                     )}
                     <div className="mt-4 flex items-center justify-between">
                         <Link
-                            href="/pesan"
+                            href="/layanan/katalog"
                             className="text-sm font-semibold text-champagne-dark transition-colors hover:text-champagne"
                         >
                             {ctaLabel}

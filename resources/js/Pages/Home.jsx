@@ -5,6 +5,8 @@ import Reveal from '../Components/Reveal';
 import MagneticButton from '../Components/MagneticButton';
 import EmblemField from '../Components/EmblemField';
 import ServiceCard from '../Components/ServiceCard';
+import SkillsSection from '../Components/SkillsSection';
+import LightBackdrop from '../Components/LightBackdrop';
 
 /* ---------- count-up hook ---------- */
 function useCountUp(target, duration = 1500, start = true) {
@@ -134,7 +136,7 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-4">
                         <MagneticButton
-                            href="/pesan"
+                            href="/layanan/katalog"
                             className="bg-champagne px-8 py-3.5 text-base font-semibold text-navy shadow-lg shadow-champagne/20 hover:bg-champagne-light"
                         >
                             Pesan Sekarang
@@ -155,9 +157,13 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                 </div>
             </section>
 
-            {/* ===== Tentang + stats ===== */}
-            <section className="py-20 md:py-24">
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            {/* ===== Light sections (global continuous backdrop) ===== */}
+            <div className="relative">
+                <LightBackdrop />
+
+                {/* Tentang + stats */}
+                <section className="py-20 md:py-24">
+                    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <Reveal>
                         <div className="mx-auto max-w-3xl text-center">
                             <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne-dark">
@@ -184,7 +190,7 @@ export default function Home({ categories, portfolios, equipments, testimonials 
             </section>
 
             {/* ===== Layanan Kami (visual cards) ===== */}
-            <section className="bg-ivory-dark/30 py-20 md:py-24">
+            <section className="py-20 md:py-24">
                 <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <Reveal>
                         <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -196,14 +202,22 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                                     Apa yang kami kerjakan
                                 </h2>
                             </div>
-                            <p className="max-w-sm text-sm leading-relaxed text-charcoal/70">
-                                Pilih layanan yang sesuai kebutuhan Anda — tiap kategori bisa
-                                langsung dipesan lewat form.
-                            </p>
+                            <div className="flex flex-wrap items-center gap-3">
+                                <p className="max-w-sm text-sm leading-relaxed text-charcoal/70">
+                                    Pilih kategori layanan Anda — cek harga lengkap dan pesan
+                                    langsung via WhatsApp.
+                                </p>
+                                <Link
+                                    href="/layanan/katalog"
+                                    className="shrink-0 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-xs font-semibold text-champagne-dark transition-all hover:bg-champagne hover:text-navy"
+                                >
+                                    Lihat Katalog & Harga →
+                                </Link>
+                            </div>
                         </div>
                     </Reveal>
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
                         {serviceCategories.map((cat, i) => (
                             <ServiceCard
                                 key={cat.id}
@@ -215,32 +229,48 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                         {hasRental && (
                             <Reveal delay={serviceCategories.length * 90}>
                                 <Link
-                                    href="/penyewaan"
-                                    className="group relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-champagne/30 bg-gradient-to-br from-navy-dark via-charcoal to-navy p-6 shadow-sm transition-shadow duration-300 hover:shadow-[0_20px_60px_-15px_rgba(198,167,110,0.4)] will-change-transform"
+                                    href="/layanan/katalog?category=sewa"
+                                    className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-ivory shadow-sm transition-shadow duration-300 hover:shadow-[0_20px_60px_-15px_rgba(198,167,110,0.35)] will-change-transform"
                                     data-cursor="hover"
                                 >
-                                    <div className="hero-grid absolute inset-0 opacity-40" />
-                                    <div className="relative z-10">
-                                        <span className="rounded-full border border-champagne/50 bg-navy/60 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-champagne">
+                                    <div className="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-navy via-charcoal to-navy-dark">
+                                        <div className="absolute inset-0 hero-grid opacity-60" />
+                                        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-champagne/15 blur-3xl" />
+                                        <div className="relative text-champagne transition-transform duration-500 group-hover:scale-110">
+                                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M12 3v11" />
+                                                <circle cx="12" cy="12" r="3" />
+                                                <path d="M15 9a3 3 0 0 1-6 0" />
+                                                <path d="M8 12v3a4 4 0 0 0 8 0v-3" />
+                                                <path d="M12 19v3" />
+                                            </svg>
+                                        </div>
+                                        <span className="absolute left-5 top-5 rounded-full border border-champagne/40 bg-navy/50 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne">
                                             Penyewaan
                                         </span>
                                     </div>
-                                    <div className="relative z-10">
-                                        <h3 className="mb-3 font-display text-2xl font-bold text-ivory">
-                                            Sewa Peralatan
-                                        </h3>
-                                        <p className="mb-5 text-sm leading-relaxed text-ivory/70">
+                                    <div className="flex flex-1 flex-col p-6">
+                                        <div className="flex items-start justify-between gap-4">
+                                            <h3 className="font-display text-xl font-bold text-navy">
+                                                Sewa Peralatan
+                                            </h3>
+                                            <span className="mt-1 shrink-0 rounded-full bg-ivory-dark px-3 py-1 font-mono text-xs font-semibold text-champagne-dark">
+                                                {equipments.length} item
+                                            </span>
+                                        </div>
+                                        <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal/80">
                                             Kamera, audio, lighting, dan aksesoris profesional —
                                             siap dipakai untuk event, syuting, atau produksi Anda.
                                         </p>
-                                        <div className="flex items-center gap-2 text-sm font-semibold text-champagne">
-                                            Lihat Peralatan
-                                            <span className="transition-transform duration-300 group-hover:translate-x-1.5">
+                                        <div className="mt-4 flex items-center justify-between">
+                                            <span className="text-sm font-semibold text-champagne-dark transition-colors group-hover:text-champagne">
+                                                Lihat Katalog Sewa
+                                            </span>
+                                            <span className="text-xl text-champagne/50 transition-transform duration-300 group-hover:translate-x-1">
                                                 →
                                             </span>
                                         </div>
                                     </div>
-                                    <div className="pointer-events-none absolute -right-8 -bottom-8 h-40 w-40 rounded-full bg-champagne/15 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                                 </Link>
                             </Reveal>
                         )}
@@ -301,37 +331,9 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                 </section>
             )}
 
-            {/* ===== Testimoni ===== */}
-            {testimonials.length > 0 && (
-                <section className="bg-ivory-dark/30 py-20 md:py-24">
-                    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                        <Reveal>
-                            <div className="mb-12">
-                                <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne-dark">
-                                    Testimoni
-                                </p>
-                                <h2 className="font-display text-3xl font-bold text-navy md:text-4xl">
-                                    Apa kata klien
-                                </h2>
-                            </div>
-                        </Reveal>
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                            {testimonials.map((t, i) => (
-                                <Reveal key={t.id} delay={i * 100}>
-                                    <div className="h-full border-l-2 border-champagne bg-ivory p-6 shadow-sm">
-                                        <p className="mb-5 font-display text-base italic leading-relaxed text-charcoal/90">
-                                            “{t.content}”
-                                        </p>
-                                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-champagne-dark">
-                                            — {t.customer_name}
-                                        </p>
-                                    </div>
-                                </Reveal>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            )}
+                {/* ===== Skills & Toolkit ===== */}
+                <SkillsSection />
+            </div>
 
             {/* ===== CTA ===== */}
             <section className="relative overflow-hidden bg-navy-dark py-24">
@@ -348,7 +350,7 @@ export default function Home({ categories, portfolios, equipments, testimonials 
                             Hubungi kami sekarang dan wujudkan konten terbaik Anda.
                         </p>
                         <MagneticButton
-                            href="/pesan"
+                            href="/layanan/katalog"
                             className="bg-champagne px-10 py-4 text-lg font-semibold text-navy shadow-xl shadow-champagne/20 hover:bg-champagne-light"
                         >
                             Pesan Sekarang

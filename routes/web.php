@@ -4,10 +4,17 @@ use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
-Route::get('/layanan', [PublicController::class, 'services'])->name('services');
+Route::get('/layanan', function () {
+    return redirect()->route('katalog');
+})->name('services');
+Route::get('/layanan/katalog', [PublicController::class, 'katalog'])->name('katalog');
 Route::get('/portofolio', [PublicController::class, 'portfolio'])->name('portfolio');
-Route::get('/penyewaan', [PublicController::class, 'rental'])->name('rental');
-Route::get('/penyewaan/{equipment}', [PublicController::class, 'rentalDetail'])->name('rental.detail');
-Route::get('/pesan', [PublicController::class, 'order'])->name('order');
-Route::post('/pesan', [PublicController::class, 'storeOrder'])->name('order.store');
-Route::get('/pesan/{code}', [PublicController::class, 'orderSuccess'])->name('order.success');
+Route::get('/tentang', [PublicController::class, 'tentang'])->name('about');
+
+// Halaman pesan & penyewaan dihapus (revisi) — dialihkan ke katalog
+Route::get('/pesan', function () {
+    return redirect()->route('katalog');
+})->name('pesan');
+Route::get('/penyewaan', function () {
+    return redirect()->route('katalog', ['category' => 'sewa']);
+})->name('penyewaan');

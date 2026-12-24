@@ -24,6 +24,12 @@ Tidak ada. Fase 1 selesai.
 - Format upload: gambar maks 5MB, dokumen maks 10MB (sesuai PRD final)
 
 ## Langkah berikutnya
+> **2026-12-18 revisi (user minta frontend-only)**:
+> - WIP Fase 2 dihapus (Pages/Admin, Middleware, alias bootstrap, shared admin).
+> - Halaman `/pesan`, `/penyewaan`, `/penyewaan/{slug}` DIHAPUS — route-nya kini redirect ke `/layanan/katalog` (sewa → tab `?category=sewa`). `Order.jsx`, `OrderSuccess.jsx`, `Rental.jsx`, `RentalDetail.jsx`, `Services.jsx`, `StoreOrderRequest.php`, `ServiceCard.jsx` sudah dibuang.
+> - CTA katalog ("Pesan Paket Ini" & Video Custom) kini membuka WhatsApp berisi ringkasan paket — bukan lagi form/DB.
+> - Home: section layanan = 5 tile kategori → link ke tab katalog; section testimoni dihapus; Portfolio tanpa filter kategori.
+> - Backend `storeOrder`/Order DB dibiarkan di codebase tapi tak terpakai — baru dipakai saat Fase 2 (atau dihapus permanen bila user mau).
 1. **Fase 2 — Admin Dashboard** (belum dimulai):
    - Login admin (route `/login`)
    - Halaman list order + detail + status change
