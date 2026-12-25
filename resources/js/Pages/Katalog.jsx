@@ -4,8 +4,13 @@ import Layout from '../Components/Layout';
 import Reveal from '../Components/Reveal';
 import MagneticButton from '../Components/MagneticButton';
 import ImageLightbox from '../Components/ImageLightbox';
+import AnimatedServiceIcon, {
+    ServiceGlyph,
+    resolveServiceIconType,
+} from '../Components/AnimatedServiceIcon';
 import {
     FALLBACK_IMAGE,
+    FAQ_ITEMS,
     SITE_CONFIG,
     buildWaUrl,
     getServiceExamples,
@@ -28,29 +33,27 @@ function waOrderUrl(cat, item) {
         ? item.bullets.map((f) => `• ${f}`).join('\n')
         : '• (sesuai detail paket)';
     const lines = [
-        `Halo Vezta Studio, saya ingin memesan layanan ${cat?.name || ''} yang saya pilih di website:`,
+        `Halo Admin Vezta Studio, saya tertarik dengan layanan ${cat?.name || ''} ini:`,
         '',
         `*${item.package}* (${item.price || 'Harga sesuai kesepakatan'})`,
         features,
         '',
-        'Apakah slotnya masih tersedia dan bisa kita lanjutkan? Terima kasih!',
+        'Boleh tanya-tanya dulu atau langsung lanjut pesan? Terima kasih!',
     ];
     return buildWaUrl(lines.join('\n'));
 }
 
-/* Link WhatsApp untuk Custom Request — layanan di luar katalog */
+/* Link WhatsApp untuk permintaan khusus di luar katalog */
 function waCustomRequestUrl() {
     const message = [
-        'Halo Vezta Studio! 👋',
+        'Halo Admin Vezta Studio! 👋',
         '',
-        'Saya ingin menanyakan layanan custom yang belum tersedia di katalog.',
+        'Saya ingin menanyakan layanan khusus yang belum ada di daftar harga.',
         '',
-        'Nama layanan:',
-        'Deskripsi kebutuhan:',
+        'Kebutuhan saya:',
+        'Perkiraan deadline:',
         '',
-        'Mohon informasi mengenai ketersediaan layanan, estimasi harga, dan waktu pengerjaan.',
-        '',
-        'Terima kasih!',
+        'Mohon info estimasi harga dan ketersediaannya. Terima kasih!',
     ].join('\n');
     return buildWaUrl(message);
 }
@@ -149,16 +152,16 @@ function VideoCustomModal({ item, cat, onClose }) {
 
         const detailStr = lines.length > 0
             ? lines.join('\n')
-            : 'Video Custom — tanpa layanan tambahan';
+            : 'Video Custom — konsultasi langsung dengan admin';
 
         const waText = [
-            'Halo Vezta Studio, saya ingin memesan Video Custom:',
+            'Halo Admin Vezta Studio, saya ingin pesan paket Video Custom:',
             '',
-            `Durasi: ${duration} menit`,
+            `Perkiraan durasi: ${duration} menit`,
             detailStr,
-            total > 0 ? `Estimasi total: ${formatRupiah(total)}` : null,
+            total > 0 ? `Perkiraan total: ${formatRupiah(total)}` : null,
             '',
-            'Mohon info cara pembayaran & jadwal pengerjaannya. Terima kasih!',
+            'Mohon info jadwal pengerjaannya ya. Terima kasih!',
         ].filter(Boolean);
         window.open(buildWaUrl(waText.join('\n')), '_blank', 'noopener,noreferrer');
         onClose();
@@ -179,32 +182,26 @@ function VideoCustomModal({ item, cat, onClose }) {
                     <button
                         type="button"
                         onClick={onClose}
-                        className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ivory-dark text-charcoal transition-colors hover:bg-charcoal hover:text-ivory"
+                        className="btn-pill absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ivory-dark text-charcoal hover:bg-charcoal hover:text-ivory"
                         aria-label="Tutup"
                     >
                         ✕
                     </button>
 
                     <div className="mb-4 flex items-start gap-3 pr-10">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-champagne/15 text-xl">
-                            {CATEGORY_ICONS[cat.id]}
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-champagne/35 bg-navy text-champagne shadow-sm">
+                            <ServiceGlyph
+                                type={resolveServiceIconType(item.package, cat.id)}
+                                className="h-7 w-7"
+                            />
                         </div>
                         <div>
+                            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-dark">
+                                Atur Sendiri Sesuai Kebutuhan
+                            </p>
                             <h3 className="font-display text-xl font-bold text-navy sm:text-2xl">
                                 {item.package}
                             </h3>
-                            {item.badges?.length > 0 && (
-                                <div className="mt-1 flex flex-wrap gap-1.5">
-                                    {item.badges.map((b, i) => (
-                                        <span
-                                            key={i}
-                                            className="rounded-full bg-champagne/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-champagne-dark"
-                                        >
-                                            {b}
-                                        </span>
-                                    ))}
-                                </div>
-                            )}
                         </div>
                     </div>
 
@@ -216,7 +213,7 @@ function VideoCustomModal({ item, cat, onClose }) {
                             className="group relative mb-5 block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-charcoal/15 bg-navy text-left"
                         >
                             <img
-                                src={examples[0].url}
+                                src={optimizeImage(examples[0].url, 960, 80)}
                                 alt={examples[0].label || item.package}
                                 onError={(e) => {
                                     e.currentTarget.onerror = null;
@@ -226,19 +223,15 @@ function VideoCustomModal({ item, cat, onClose }) {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent" />
                             <span className="absolute bottom-3 right-3 rounded-full bg-navy/90 px-3 py-1 font-mono text-[11px] text-ivory transition-colors group-hover:bg-champagne group-hover:text-navy">
-                                🔍 Klik untuk perbesar
+                                🔍 Klik foto untuk perbesar
                             </span>
                         </button>
                     )}
 
-                    {item.addonDesc && (
-                        <p className="mb-5 text-sm italic text-charcoal/65">{item.addonDesc}</p>
-                    )}
-
-                    {/* duration input */}
-                    <div className="mb-6">
-                        <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
-                            Durasi Video (Minimal, menit)
+                    {/* Step 1: duration input */}
+                    <div className="mb-6 rounded-2xl border border-charcoal/10 bg-ivory-dark/30 p-4">
+                        <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">
+                            Langkah 1 · Perkiraan Durasi Video (Menit)
                         </label>
                         <div className="flex items-center gap-3">
                             <input
@@ -246,19 +239,16 @@ function VideoCustomModal({ item, cat, onClose }) {
                                 min={1}
                                 value={duration}
                                 onChange={(e) => handleDurationChange(e.target.value)}
-                                className="w-24 rounded-xl border border-champagne/40 bg-ivory-dark/20 px-3 py-2 text-center font-display text-lg font-bold text-navy outline-none transition-colors focus:border-champagne focus:ring-2 focus:ring-champagne/20"
+                                className="w-24 rounded-xl border border-champagne/50 bg-ivory px-3 py-2 text-center font-display text-lg font-bold text-navy outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20"
                             />
-                            <span className="font-mono text-xs text-charcoal/60">menit</span>
+                            <span className="text-xs font-medium text-charcoal/70">menit (harga per menit di bawah otomatis menyesuaikan)</span>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-charcoal/55">
-                            Masukkan perkiraan durasi akhir video Anda. Layanan dengan tarif per menit akan menyesuaikan otomatis.
-                        </p>
                     </div>
 
-                    {/* addon services */}
+                    {/* Step 2: addon services */}
                     <div className="mb-5">
-                        <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
-                            Pilih Layanan
+                        <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">
+                            Langkah 2 · Centang Fitur yang Anda Butuhkan
                         </p>
                         <div className="space-y-2.5">
                             {services.map((svc) => {
@@ -269,56 +259,52 @@ function VideoCustomModal({ item, cat, onClose }) {
                                 return (
                                     <div
                                         key={svc.id}
-                                        className={`rounded-2xl border p-4 transition-colors ${
+                                        onClick={() => handleToggle(svc.id)}
+                                        className={`cursor-pointer rounded-2xl border p-4 transition-colors ${
                                             isEnabled
-                                                ? 'border-champagne/50 bg-champagne/5 shadow-sm'
-                                                : 'border-charcoal/10 bg-ivory-dark/20'
+                                                ? 'border-champagne bg-champagne/10 shadow-sm'
+                                                : 'border-charcoal/15 bg-ivory hover:border-champagne/50'
                                         }`}
                                     >
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex min-w-0 flex-1 items-start gap-3">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleToggle(svc.id)}
+                                                <span
                                                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors ${
                                                         isEnabled
                                                             ? 'border-champagne bg-champagne text-navy'
-                                                            : 'border-charcoal/25 bg-ivory'
+                                                            : 'border-charcoal/30 bg-ivory'
                                                     }`}
-                                                    aria-label={`Pilih ${svc.name}`}
                                                 >
-                                                    {isEnabled && <span className="text-[10px] font-bold">✓</span>}
-                                                </button>
+                                                    {isEnabled && <span className="text-[11px] font-bold">✓</span>}
+                                                </span>
 
                                                 <div className="min-w-0 flex-1">
-                                                    <p className={`text-sm font-semibold ${isEnabled ? 'text-navy' : 'text-charcoal/65'}`}>
+                                                    <p className={`text-sm font-semibold ${isEnabled ? 'text-navy' : 'text-charcoal/80'}`}>
                                                         {svc.name}
                                                     </p>
                                                     {svc.desc && (
-                                                        <p className={`mt-1 text-xs leading-relaxed ${isEnabled ? 'text-charcoal/70' : 'text-charcoal/45'}`}>
+                                                        <p className="mt-1 text-xs leading-relaxed text-charcoal/65">
                                                             {svc.desc}
                                                         </p>
                                                     )}
-                                                    {svc.note && isEnabled && (
-                                                        <p className="mt-1.5 text-[11px] font-semibold text-champagne-dark/80">
-                                                            ⚠ {svc.note}
-                                                        </p>
-                                                    )}
-                                                    <p className="mt-1.5 font-mono text-[11px] text-champagne-dark/80">
+                                                    <p className="mt-1.5 font-mono text-[11px] font-semibold text-champagne-dark">
                                                         {formatSvcUnit(svc)}
                                                     </p>
                                                 </div>
                                             </div>
 
                                             {svc.type === 'per_revisi' && isEnabled && (
-                                                <div className="flex items-center gap-1.5">
+                                                <div
+                                                    className="flex items-center gap-1.5"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
                                                     <button
                                                         type="button"
                                                         onClick={() => handleRevisiChange(svc.id, sel.qty - 1)}
                                                         disabled={sel.qty <= 0}
-                                                        className={`flex h-7 w-7 items-center justify-center rounded-full border text-sm font-bold transition-colors ${
+                                                        className={`flex h-7 w-7 items-center justify-center rounded-full border text-sm font-bold ${
                                                             sel.qty > 0
-                                                                ? 'border-champagne/40 text-navy hover:bg-champagne/10'
+                                                                ? 'border-champagne/50 text-navy hover:bg-champagne/15'
                                                                 : 'border-charcoal/15 text-charcoal/30'
                                                         }`}
                                                     >
@@ -330,7 +316,7 @@ function VideoCustomModal({ item, cat, onClose }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleRevisiChange(svc.id, sel.qty + 1)}
-                                                        className="flex h-7 w-7 items-center justify-center rounded-full border border-champagne/40 text-sm font-bold text-navy transition-colors hover:bg-champagne/10"
+                                                        className="flex h-7 w-7 items-center justify-center rounded-full border border-champagne/50 text-sm font-bold text-navy hover:bg-champagne/15"
                                                     >
                                                         +
                                                     </button>
@@ -340,7 +326,7 @@ function VideoCustomModal({ item, cat, onClose }) {
 
                                         {isEnabled && (
                                             <p className="mt-2 text-right font-mono text-xs font-bold text-champagne-dark">
-                                                {formatRupiah(lineTotal)}
+                                                Subtotal: {formatRupiah(lineTotal)}
                                             </p>
                                         )}
                                     </div>
@@ -349,72 +335,33 @@ function VideoCustomModal({ item, cat, onClose }) {
                         </div>
                     </div>
 
-                    {/* summary */}
-                    <div className="mb-5 rounded-2xl border border-charcoal/15 bg-ivory-dark/30 p-4">
+                    {/* Step 3: summary */}
+                    <div className="mb-5 rounded-2xl border border-champagne/30 bg-ivory-dark/40 p-4">
                         <div className="flex items-center justify-between gap-2">
                             <div>
-                                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/45">
-                                    Ringkasan
+                                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-charcoal/55">
+                                    Perkiraan Biaya
                                 </p>
-                                <p className="text-xs text-charcoal/65">
-                                    {enabledCount} dari {services.length} layanan dipilih
-                                    {duration > 1 && <span className="ml-1">· Durasi {duration} mnt</span>}
-                                </p>
-                            </div>
-                            <div className="text-right">
-                                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/45">
-                                    Total
-                                </p>
-                                <p className="font-display text-2xl font-extrabold text-champagne-dark">
-                                    {enabledCount > 0 ? formatRupiah(total) : 'Rp 0'}
+                                <p className="text-xs text-charcoal/70">
+                                    {enabledCount} fitur dipilih · Durasi {duration} menit
                                 </p>
                             </div>
-                        </div>
-
-                        {enabledCount > 0 && (
-                            <div className="mt-3 border-t border-charcoal/10 pt-3">
-                                {services
-                                    .filter((svc) => selections[svc.id]?.enabled)
-                                    .map((svc) => {
-                                        const sel = selections[svc.id];
-                                        let label = svc.name;
-                                        const amt = getLineTotal(svc);
-                                        if (svc.type === 'per_min') label += ` × ${duration} mnt`;
-                                        else if (svc.type === 'per_revisi') label += ` × ${sel.qty} rev`;
-                                        return (
-                                            <p key={svc.id} className="flex justify-between gap-2 py-0.5 font-mono text-[11px] text-charcoal/55">
-                                                <span className="truncate">{label}</span>
-                                                <span className="shrink-0 text-navy">{formatRupiah(amt)}</span>
-                                            </p>
-                                        );
-                                    })}
-                            </div>
-                        )}
-                    </div>
-
-                    {item.bestFor && (
-                        <div className="mb-5 rounded-xl border border-champagne/30 bg-champagne/10 p-3">
-                            <p className="text-xs italic text-charcoal/65">
-                                <span className="font-semibold not-italic text-champagne-dark">Cocok untuk:</span>{' '}
-                                {item.bestFor}
+                            <p className="font-display text-2xl font-extrabold text-champagne-dark">
+                                {enabledCount > 0 ? formatRupiah(total) : 'Rp 0'}
                             </p>
                         </div>
-                    )}
+                    </div>
 
                     <button
                         type="button"
                         onClick={handleSubmit}
-                        className={`btn-animated w-full rounded-full px-5 py-3.5 text-center text-sm font-semibold ${
-                            enabledCount > 0
-                                ? 'bg-champagne text-navy shadow-lg shadow-champagne/20 hover:bg-champagne-light'
-                                : 'bg-champagne/55 text-navy/80 hover:bg-champagne/75'
-                        }`}
+                        className="btn-animated w-full rounded-full bg-champagne px-5 py-3.5 text-center text-sm font-semibold text-navy shadow-lg shadow-champagne/20 hover:bg-champagne-light"
                     >
-                        Pesan Video Custom {enabledCount > 0 ? `— ${formatRupiah(total)}` : ''}
+                        Kirim Pilihan Ini ke WhatsApp Admin {enabledCount > 0 ? `(${formatRupiah(total)})` : ''}
                     </button>
 
-                    <p className="mt-3 text-center font-mono text-[11px] text-charcoal/45">
-                        Pesanan dikirim via WhatsApp Admin ({SITE_CONFIG.waNumber})
+                    <p className="mt-3 text-center text-xs text-charcoal/55">
+                        ✓ Tanya-tanya dulu gratis · Belum langsung bayar · WA Admin: {SITE_CONFIG.waNumber}
                     </p>
                 </div>
             </div>
@@ -432,7 +379,7 @@ function VideoCustomModal({ item, cat, onClose }) {
     );
 }
 
-/* ---------- Service Detail Modal (with enlarged clickable photo frame) ---------- */
+/* ---------- Service Detail Modal (with enlarged clickable example photo) ---------- */
 function Modal({ item, cat, onClose }) {
     const isVideoCustom = item.addonServices?.length > 0;
     const examples = getServiceExamples(item, cat.id);
@@ -480,7 +427,7 @@ function Modal({ item, cat, onClose }) {
                     <button
                         type="button"
                         onClick={onClose}
-                        className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ivory-dark text-charcoal transition-colors hover:bg-charcoal hover:text-ivory"
+                        className="btn-pill absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ivory-dark text-charcoal hover:bg-charcoal hover:text-ivory"
                         aria-label="Tutup"
                     >
                         ✕
@@ -488,8 +435,11 @@ function Modal({ item, cat, onClose }) {
 
                     {/* header */}
                     <div className="mb-4 flex items-start gap-3.5 pr-10">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-champagne/15 text-xl">
-                            {CATEGORY_ICONS[cat.id] || '•'}
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-champagne/35 bg-navy text-champagne shadow-sm">
+                            <ServiceGlyph
+                                type={resolveServiceIconType(item.package, cat.id)}
+                                className="h-7 w-7"
+                            />
                         </div>
                         <div>
                             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-dark">
@@ -503,7 +453,7 @@ function Modal({ item, cat, onClose }) {
                                     {item.badges.map((b, i) => (
                                         <span
                                             key={i}
-                                            className="rounded-full bg-champagne/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-champagne-dark"
+                                            className="rounded-full bg-champagne/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-champagne-dark"
                                         >
                                             {b}
                                         </span>
@@ -513,11 +463,11 @@ function Modal({ item, cat, onClose }) {
                         </div>
                     </div>
 
-                    {/* Enlarged clickable service detail photo frame */}
+                    {/* Enlarged clickable service detail example photo */}
                     {activeExample && (
                         <div className="mb-5">
-                            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
-                                Preview Layanan · Klik Foto untuk Memperdetail
+                            <p className="mb-2 text-xs font-semibold text-charcoal/65">
+                                Contoh Hasil Layanan · <span className="text-champagne-dark">Klik foto untuk memperbesar</span>
                             </p>
                             <button
                                 type="button"
@@ -561,7 +511,7 @@ function Modal({ item, cat, onClose }) {
                                             }`}
                                         >
                                             <img
-                                                src={ex.url}
+                                                src={optimizeImage(ex.url, 320, 70)}
                                                 alt={ex.label || `Foto ${idx + 1}`}
                                                 className="h-full w-full object-cover"
                                             />
@@ -573,29 +523,37 @@ function Modal({ item, cat, onClose }) {
                     )}
 
                     {/* price */}
-                    <p className="mb-4 font-mono text-2xl font-bold text-champagne-dark">
-                        {item.price}
-                    </p>
+                    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-champagne/30 bg-champagne/10 px-4 py-3">
+                        <span className="text-xs font-semibold text-charcoal/70">Estimasi Harga</span>
+                        <span className="font-mono text-2xl font-bold text-navy">
+                            {item.price}
+                        </span>
+                    </div>
 
                     {/* bullets */}
                     {item.bullets?.length > 0 && (
-                        <ul className="mb-5 space-y-2">
-                            {item.bullets.map((b, i) => (
-                                <li key={i} className="flex items-start gap-2.5 text-sm text-charcoal/85">
-                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne-dark" />
-                                    <span>{b}</span>
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="mb-5">
+                            <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-charcoal/60">
+                                Yang Anda dapatkan di paket ini:
+                            </p>
+                            <ul className="space-y-2">
+                                {item.bullets.map((b, i) => (
+                                    <li key={i} className="flex items-start gap-2.5 text-sm text-charcoal/85">
+                                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-champagne/25 text-[11px] font-bold text-champagne-dark">
+                                            ✓
+                                        </span>
+                                        <span>{b}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     )}
 
                     {/* best for */}
                     {item.bestFor && (
-                        <div className="mb-5 rounded-xl border border-champagne/30 bg-champagne/10 p-3.5">
-                            <p className="text-xs italic text-charcoal/70">
-                                <span className="font-semibold not-italic text-champagne-dark">
-                                    Cocok untuk:
-                                </span>{' '}
+                        <div className="mb-5 rounded-xl border border-charcoal/10 bg-ivory-dark/45 p-3.5">
+                            <p className="text-xs text-charcoal/75">
+                                <span className="font-semibold text-navy">Cocok untuk:</span>{' '}
                                 {item.bestFor}
                             </p>
                         </div>
@@ -605,13 +563,13 @@ function Modal({ item, cat, onClose }) {
                     <MagneticButton
                         href={waOrderUrl(cat, item)}
                         target="_blank"
-                        className="w-full bg-champagne px-5 py-3.5 text-center text-sm font-semibold text-navy transition-colors hover:bg-champagne-light"
+                        className="w-full bg-champagne px-5 py-3.5 text-center text-sm font-semibold text-navy hover:bg-champagne-light"
                     >
-                        Pesan Paket Ini via WhatsApp
+                        Pesan / Tanya Paket Ini via WhatsApp
                     </MagneticButton>
 
-                    <p className="mt-3 text-center font-mono text-[11px] text-charcoal/45">
-                        Langsung terhubung ke WhatsApp Admin ({SITE_CONFIG.waNumber})
+                    <p className="mt-3 text-center text-xs text-charcoal/55">
+                        ✓ Tanya-tanya dulu 100% gratis, belum langsung bayar · WA Admin: {SITE_CONFIG.waNumber}
                     </p>
                 </div>
             </div>
@@ -629,52 +587,23 @@ function Modal({ item, cat, onClose }) {
     );
 }
 
-/* ---------- Uniform aligned card for grid ---------- */
+/* ---------- Uniform aligned service card with Animated Icon ---------- */
 function CatalogCard({ item, cat, index, onOpen }) {
-    const examples = getServiceExamples(item, cat.id);
-    const primaryExample = examples[0];
-
     return (
-        <Reveal delay={index * 40}>
+        <Reveal delay={index * 30}>
             <button
                 type="button"
                 onClick={() => onOpen(item)}
-                className="card-interactive group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-ivory text-left shadow-sm hover:border-champagne/60 hover:shadow-[0_16px_40px_-14px_rgba(198,167,110,0.38)]"
+                className="card-interactive group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-ivory text-left shadow-sm hover:border-champagne/70 hover:shadow-[0_16px_40px_-14px_rgba(198,167,110,0.4)]"
             >
-                {/* Uniform aspect-[16/10] image header */}
-                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy">
-                    <img
-                        src={optimizeImage(primaryExample?.url || FALLBACK_IMAGE, 480, 70)}
-                        alt={primaryExample?.label || item.package}
-                        loading="lazy"
-                        decoding="async"
-                        onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = FALLBACK_IMAGE;
-                        }}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
-                    {(primaryExample?.label || item.badges?.length > 0) && (
-                        <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
-                            <div className="flex flex-wrap gap-1">
-                                {item.badges?.map((b, i) => (
-                                    <span
-                                        key={i}
-                                        className="rounded-full bg-champagne px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-navy"
-                                    >
-                                        {b}
-                                    </span>
-                                ))}
-                            </div>
-                            {primaryExample?.label && (
-                                <span className="truncate rounded-full bg-navy/85 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-ivory/95">
-                                    {primaryExample.label}
-                                </span>
-                            )}
-                        </div>
-                    )}
-                </div>
+                {/* Interactive Animated Icon Header */}
+                <AnimatedServiceIcon
+                    name={item.package}
+                    categoryId={cat.id}
+                    badgeLabel={cat.name}
+                    badges={item.badges}
+                    compact
+                />
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -682,18 +611,18 @@ function CatalogCard({ item, cat, index, onOpen }) {
                         {item.package}
                     </h3>
 
-                    <p className="mb-3 min-h-[2.5rem] line-clamp-2 text-xs leading-relaxed text-charcoal/70 sm:text-sm">
+                    <p className="mb-3 min-h-[2.5rem] line-clamp-2 text-xs leading-relaxed text-charcoal/75 sm:text-sm">
                         {item.bullets?.length > 0
                             ? item.bullets.join(' · ')
-                            : 'Klik untuk melihat detail layanan & konsultasi via WhatsApp.'}
+                            : 'Klik kartu ini untuk lihat penjelasan lengkap & tanya admin.'}
                     </p>
 
                     <div className="mt-auto flex items-center justify-between gap-2 border-t border-charcoal/10 pt-3">
                         <p className="font-mono text-sm font-bold text-champagne-dark">
                             {item.price}
                         </p>
-                        <span className="shrink-0 text-xs font-semibold text-charcoal/55 transition-all group-hover:translate-x-1 group-hover:text-champagne-dark">
-                            Detail →
+                        <span className="shrink-0 text-xs font-semibold text-navy transition-all group-hover:translate-x-1 group-hover:text-champagne-dark">
+                            Lihat Detail &amp; Contoh →
                         </span>
                     </div>
                 </div>
@@ -702,22 +631,78 @@ function CatalogCard({ item, cat, index, onOpen }) {
     );
 }
 
+/* ---------- Expandable FAQ Accordion (clear answers for laypeople) ---------- */
+function FaqAccordion() {
+    const [openIdx, setOpenIdx] = useState(0);
+
+    return (
+        <div className="mt-12">
+            <div className="mb-5">
+                <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne-dark">
+                    Pertanyaan yang Sering Ditanyakan
+                </p>
+                <h2 className="font-display text-xl font-bold text-navy sm:text-2xl">
+                    Masih Ragu? Baca Penjelasan Singkat Ini
+                </h2>
+            </div>
+            <div className="space-y-3">
+                {FAQ_ITEMS.map((item, idx) => {
+                    const isOpen = openIdx === idx;
+                    return (
+                        <div
+                            key={idx}
+                            className={`overflow-hidden rounded-2xl border transition-colors ${
+                                isOpen
+                                    ? 'border-champagne/60 bg-ivory shadow-sm'
+                                    : 'border-charcoal/15 bg-ivory hover:border-champagne/40'
+                            }`}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                                aria-expanded={isOpen}
+                            >
+                                <span className="text-sm font-semibold text-navy sm:text-base">
+                                    {idx + 1}. {item.q}
+                                </span>
+                                <span
+                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne/15 text-sm font-bold text-champagne-dark transition-transform duration-200 ${
+                                        isOpen ? 'rotate-45' : ''
+                                    }`}
+                                >
+                                    +
+                                </span>
+                            </button>
+                            {isOpen && (
+                                <div className="border-t border-charcoal/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-charcoal/80">
+                                    {item.a}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
+
 /* ---------- discounts section ---------- */
 function DiscountsSection({ discounts }) {
     if (!discounts?.items?.length) return null;
     return (
         <Reveal>
-            <div className="mt-10 rounded-3xl border border-champagne/30 bg-champagne/10 p-5 sm:p-6">
+            <div className="mt-10 rounded-3xl border border-champagne/35 bg-champagne/10 p-5 sm:p-6">
                 <h3 className="mb-4 font-display text-lg font-bold text-navy">
-                    {discounts.title || 'Diskon & Pembayaran'}
+                    🎁 {discounts.title || 'Diskon & Cara Pembayaran'}
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                     {discounts.items.map((item, i) => (
                         <div key={i} className="flex items-start gap-2.5">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-champagne/30 text-[10px] font-bold text-champagne-dark">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-champagne/35 text-[10px] font-bold text-navy">
                                 ✓
                             </span>
-                            <p className="text-sm text-charcoal/80">{item}</p>
+                            <p className="text-sm text-charcoal/85">{item}</p>
                         </div>
                     ))}
                 </div>
@@ -734,17 +719,16 @@ function CustomRequestSection() {
                 <div className="hero-grid absolute inset-0 opacity-20" />
                 <div className="relative z-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
                     <div className="max-w-2xl">
-                        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne/80">
-                            Custom Request
+                        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne/85">
+                            Butuh Bantuan Memilih?
                         </p>
                         <h2 className="mb-3 font-display text-2xl font-bold text-ivory sm:text-3xl">
-                            Tidak Menemukan Layanan yang Anda Cari?
+                            Tidak Menemukan Layanan yang Dicari atau Bingung Pilih Paket?
                         </h2>
-                        <p className="mb-2 text-sm leading-relaxed text-ivory/75 sm:text-base">
-                            Jika Anda memiliki permintaan khusus atau membutuhkan layanan di luar katalog, jangan ragu untuk menghubungi tim Vezta Studio.
-                        </p>
-                        <p className="text-sm leading-relaxed text-ivory/60">
-                            Konsultasikan kebutuhan Anda melalui WhatsApp untuk cek ketersediaan, estimasi harga, dan jadwal pengerjaan.
+                        <p className="text-sm leading-relaxed text-ivory/75 sm:text-base">
+                            Tenang saja! Langsung chat admin kami di WhatsApp dan ceritakan apa
+                            yang Anda butuhkan. Kami bantu carikan solusi paling hemat dan
+                            sesuai jadwal Anda — konsultasi gratis!
                         </p>
                     </div>
 
@@ -752,54 +736,17 @@ function CustomRequestSection() {
                         <MagneticButton
                             href={waCustomRequestUrl()}
                             target="_blank"
-                            className="w-full bg-champagne px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-champagne/20 transition-colors hover:bg-champagne-light md:w-auto"
+                            className="w-full bg-champagne px-7 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-champagne/20 hover:bg-champagne-light md:w-auto"
                         >
-                            <span className="flex items-center justify-center gap-2">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                                </svg>
-                                <span>Tanyakan Layanan via WhatsApp</span>
-                            </span>
+                            <span>Chat Admin Gratis via WhatsApp</span>
                         </MagneticButton>
-                        <p className="mt-2.5 text-center font-mono text-[11px] text-ivory/45">
-                            Respon cepat · Konsultasi gratis
+                        <p className="mt-2.5 text-center font-mono text-[11px] text-ivory/55">
+                            WA Admin: {SITE_CONFIG.waNumber}
                         </p>
                     </div>
                 </div>
             </div>
         </Reveal>
-    );
-}
-
-/* ---------- contact section ---------- */
-function ContactSection() {
-    return (
-        <section className="bg-navy-dark py-12">
-            <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-                <h2 className="mb-3 font-display text-2xl font-bold text-ivory sm:text-3xl">
-                    Hubungi Kami
-                </h2>
-                <p className="mb-6 text-sm text-ivory/65">
-                    Konsultasi gratis — kami bantu pilih paket yang sesuai kebutuhan &amp; budget Anda.
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                    <MagneticButton
-                        href={buildWaUrl('Halo Vezta Studio, saya ingin konsultasi layanan di katalog.')}
-                        target="_blank"
-                        className="bg-champagne px-6 py-3 text-sm font-semibold text-navy hover:bg-champagne-light"
-                    >
-                        WhatsApp: {SITE_CONFIG.waNumber}
-                    </MagneticButton>
-                    <MagneticButton
-                        href={SITE_CONFIG.instagramUrl}
-                        target="_blank"
-                        className="border border-champagne/40 px-6 py-3 text-sm font-semibold text-ivory hover:bg-champagne/10"
-                    >
-                        {SITE_CONFIG.instagram}
-                    </MagneticButton>
-                </div>
-            </div>
-        </section>
     );
 }
 
@@ -814,7 +761,6 @@ export default function Katalog({ katalog, category: initialCategory }) {
 
     const handleSelectCategory = (catId) => {
         setActiveId(catId);
-        // Update URL instantly without server round-trip so switching tabs is 0ms
         const url = new URL(window.location.href);
         url.searchParams.set('category', catId);
         window.history.replaceState({}, '', url.toString());
@@ -822,37 +768,40 @@ export default function Katalog({ katalog, category: initialCategory }) {
 
     return (
         <Layout>
-            {/* Header */}
-            <section className="relative overflow-hidden bg-navy-dark py-14 sm:py-16 md:py-20">
+            {/* Header + Panduan 3 Langkah Singkat */}
+            <section className="relative overflow-hidden bg-navy-dark py-12 sm:py-16">
                 <div className="hero-grid absolute inset-0 opacity-25" />
                 <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <p className="animate-hero-1 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.35em] text-champagne/80">
-                        Katalog
+                    <p className="animate-hero-1 mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne/85">
+                        Daftar Layanan &amp; Harga Transparan
                     </p>
-                    <h1 className="animate-hero-2 mb-4 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-4xl md:text-5xl">
+                    <h1 className="animate-hero-2 mb-3 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-4xl md:text-5xl">
                         {katalog?.title || 'Katalog Layanan & Harga'}
                     </h1>
-                    <p className="animate-hero-3 max-w-2xl text-sm text-ivory/70 sm:text-base md:text-lg">
+                    <p className="animate-hero-3 max-w-2xl text-sm text-ivory/75 sm:text-base">
                         {katalog?.subtitle}
                     </p>
 
-                    <div className="animate-hero-4 mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-                        <a
-                            href={buildWaUrl('Halo Vezta Studio, saya ingin konsultasi layanan di katalog.')}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-animated inline-flex items-center gap-2 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-xs font-semibold text-champagne hover:bg-champagne hover:text-navy"
-                        >
-                            📞 WhatsApp {SITE_CONFIG.waNumber}
-                        </a>
-                        <a
-                            href={SITE_CONFIG.instagramUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-animated inline-flex items-center gap-2 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-xs font-semibold text-champagne hover:bg-champagne hover:text-navy"
-                        >
-                            📷 {SITE_CONFIG.instagram}
-                        </a>
+                    {/* Panduan cara pakai halaman katalog untuk orang awam */}
+                    <div className="animate-hero-4 mt-6 grid grid-cols-1 gap-2.5 rounded-2xl border border-champagne/25 bg-navy/90 p-3.5 text-xs text-ivory/85 sm:grid-cols-3 sm:gap-4 sm:p-4">
+                        <div className="flex items-center gap-2.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champagne font-mono text-xs font-bold text-navy">
+                                1
+                            </span>
+                            <span>Pilih kategori layanan di bawah</span>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champagne font-mono text-xs font-bold text-navy">
+                                2
+                            </span>
+                            <span>Klik kartu paket untuk lihat detail &amp; contoh</span>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champagne font-mono text-xs font-bold text-navy">
+                                3
+                            </span>
+                            <span>Klik Pesan via WhatsApp (tanya dulu gratis)</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -871,7 +820,7 @@ export default function Katalog({ katalog, category: initialCategory }) {
                                     className={`btn-pill shrink-0 rounded-full px-4 py-2 text-xs font-semibold sm:px-5 sm:py-2.5 sm:text-sm ${
                                         isActive
                                             ? 'bg-navy text-champagne shadow-md'
-                                            : 'bg-ivory-dark/60 text-charcoal/75 hover:bg-ivory-dark'
+                                            : 'bg-ivory-dark/70 text-charcoal/80 hover:bg-ivory-dark'
                                     }`}
                                 >
                                     {CATEGORY_ICONS[cat.id]} {cat.name}
@@ -883,14 +832,19 @@ export default function Katalog({ katalog, category: initialCategory }) {
             </section>
 
             {/* Card grid */}
-            <section className="py-8 sm:py-12 md:py-14">
+            <section className="py-8 sm:py-12">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     {activeCat?.sections &&
                         Object.entries(activeCat.sections).map(([sectionName, items]) => (
                             <div key={sectionName} className="mb-10 last:mb-0">
-                                <h2 className="mb-5 border-b-2 border-champagne/40 pb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne-dark">
-                                    {sectionName}
-                                </h2>
+                                <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-champagne/40 pb-2.5">
+                                    <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">
+                                        {sectionName}
+                                    </h2>
+                                    <span className="text-xs text-charcoal/55">
+                                        Klik salah satu kartu untuk lihat detail
+                                    </span>
+                                </div>
                                 <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
                                     {items.map((item, i) => (
                                         <CatalogCard
@@ -907,7 +861,7 @@ export default function Katalog({ katalog, category: initialCategory }) {
 
                     {activeCat?.note && (
                         <div className="mt-6 rounded-2xl border border-champagne/30 bg-champagne/10 p-4">
-                            <p className="text-sm text-charcoal/80">
+                            <p className="text-sm text-charcoal/85">
                                 <span className="font-semibold text-champagne-dark">Catatan: </span>
                                 {activeCat.note}
                             </p>
@@ -916,36 +870,13 @@ export default function Katalog({ katalog, category: initialCategory }) {
 
                     <DiscountsSection discounts={katalog?.discounts} />
 
-                    {Array.isArray(katalog?.faq) && katalog.faq.length > 0 && (
-                        <div className="mt-10">
-                            <h2 className="mb-4 font-display text-xl font-bold text-navy">
-                                FAQ
-                            </h2>
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                {katalog.faq.map((q, i) => (
-                                    <Reveal key={i} delay={i * 40}>
-                                        <div className="h-full rounded-2xl border border-charcoal/15 bg-ivory p-4 text-sm">
-                                            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-champagne-dark">
-                                                Q{i + 1}.
-                                            </span>
-                                            <p className="mt-1.5 font-semibold text-navy">{q}</p>
-                                            <p className="mt-1 text-xs text-charcoal/60">
-                                                Hubungi kami via WhatsApp untuk detail &amp; jawaban.
-                                            </p>
-                                        </div>
-                                    </Reveal>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                    <FaqAccordion />
 
                     <div className="mt-12">
                         <CustomRequestSection />
                     </div>
                 </div>
             </section>
-
-            <ContactSection />
 
             {modalItem && (
                 <Modal

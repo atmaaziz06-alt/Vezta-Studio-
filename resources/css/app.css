@@ -132,43 +132,45 @@
 }
 
 /* ---------- Button shimmer & tactile micro-interaction ---------- */
-.btn-animated {
-    position: relative;
-    overflow: hidden;
-    transition:
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.25s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
-}
+@layer components {
+    .btn-animated {
+        position: relative;
+        overflow: hidden;
+        transition:
+            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.25s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            color 0.2s ease;
+    }
 
-.btn-animated::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 45%;
-    background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.28) 50%,
-        transparent 100%
-    );
-    transform: translate3d(-160%, 0, 0) skewX(-20deg);
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-}
+    .btn-animated::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(
+            105deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 100%
+        );
+        transform: translate3d(-160%, 0, 0) skewX(-20deg);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+    }
 
-.btn-animated:hover {
-    transform: translate3d(0, -2px, 0);
-}
+    .btn-animated:hover {
+        transform: translate3d(0, -2px, 0);
+    }
 
-.btn-animated:hover::after {
-    transform: translate3d(320%, 0, 0) skewX(-20deg);
-}
+    .btn-animated:hover::after {
+        transform: translate3d(320%, 0, 0) skewX(-20deg);
+    }
 
-.btn-animated:active {
-    transform: translate3d(0, 0, 0) scale(0.97);
+    .btn-animated:active {
+        transform: translate3d(0, 0, 0) scale(0.97);
+    }
 }
 
 /* Subtle press & lift for pill/filter buttons */
@@ -219,6 +221,240 @@
 .card-interactive:hover {
     transform: translate3d(0, -4px, 0);
 }
+
+/* ---------- Animated Service Icons (GPU transform & opacity only) ---------- */
+@keyframes icon-ripple {
+    0% {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.85);
+        opacity: 0;
+    }
+}
+
+@keyframes icon-pop {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.84) rotate(-6deg); }
+    65% { transform: scale(1.18) rotate(4deg); }
+    85% { transform: scale(0.98) rotate(-1deg); }
+    100% { transform: scale(1.06) rotate(0deg); }
+}
+
+@keyframes icon-orbit-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes icon-orbit-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes icon-wave-pulse {
+    0%, 100% { transform: scaleY(0.75); }
+    50% { transform: scaleY(1.45); }
+}
+
+@keyframes icon-sparkle-pop {
+    0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.3) rotate(25deg); opacity: 1; }
+}
+
+@keyframes icon-particle-out {
+    0% {
+        transform: rotate(var(--angle)) translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(var(--angle)) translate3d(52px, 0, 0) scale(0.2);
+        opacity: 0;
+    }
+}
+
+@keyframes marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes badge-float-a {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes badge-float-b {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, 10px, 0); }
+}
+
+@keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.65); opacity: 0.35; }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 26s linear infinite;
+}
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+.animate-badge-float-a {
+    animation: badge-float-a 5.5s ease-in-out infinite;
+}
+.animate-badge-float-b {
+    animation: badge-float-b 6.5s ease-in-out infinite;
+}
+.animate-pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.svc-icon-stage {
+    position: relative;
+    isolation: isolate;
+}
+
+.svc-icon-ring-outer {
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        opacity 0.3s ease;
+}
+.group:hover .svc-icon-ring-outer {
+    border-color: rgba(198, 167, 110, 0.6);
+    animation: icon-orbit-spin 8s linear infinite;
+}
+
+.svc-icon-ring-inner {
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        opacity 0.3s ease;
+    opacity: 0.4;
+}
+.group:hover .svc-icon-ring-inner {
+    opacity: 0.9;
+    border-color: rgba(212, 188, 138, 0.5);
+    animation: icon-orbit-reverse 6s linear infinite;
+}
+
+.svc-icon-glow {
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+}
+.group:hover .svc-icon-glow {
+    opacity: 1;
+}
+
+.svc-icon-badge {
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.3s ease;
+}
+.group:hover .svc-icon-badge {
+    border-color: rgba(198, 167, 110, 0.85);
+    box-shadow: 0 16px 34px -8px rgba(198, 167, 110, 0.5);
+}
+
+.svc-icon-glyph.is-burst {
+    animation: icon-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-icon-ripple {
+    animation: icon-ripple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.svc-icon-ripple-delayed {
+    animation: icon-ripple 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.svc-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #D4BC8A;
+    pointer-events: none;
+    animation: icon-particle-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hover hint pill on service icon */
+.svc-icon-hint {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-icon-hint {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Sub-element SVG motions triggered on hover */
+.svc-part-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-lift {
+    transform: translate3d(0, -3px, 0);
+}
+
+.svc-part-left {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-left {
+    transform: translate3d(-2.5px, 0, 0);
+}
+
+.svc-part-right {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-right {
+    transform: translate3d(2.5px, 0, 0);
+}
+
+.svc-part-tilt {
+    transform-origin: center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-tilt {
+    transform: rotate(-14deg) scale(1.08);
+}
+
+.svc-part-spin {
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-spin {
+    transform: rotate(135deg);
+}
+
+.svc-part-pop {
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-part-pop {
+    transform: scale(1.22);
+}
+
+.svc-sparkle {
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    opacity: 0.45;
+}
+.group:hover .svc-sparkle {
+    opacity: 1;
+    animation: icon-sparkle-pop 1s ease-in-out infinite;
+}
+
+.svc-wave {
+    transform-origin: center;
+}
+.group:hover .svc-wave-1 { animation: icon-wave-pulse 0.65s ease-in-out infinite; }
+.group:hover .svc-wave-2 { animation: icon-wave-pulse 0.65s ease-in-out 0.14s infinite; }
+.group:hover .svc-wave-3 { animation: icon-wave-pulse 0.65s ease-in-out 0.28s infinite; }
 
 /* ---------- SkillsSection sheen ---------- */
 .skill-sheen {
@@ -282,6 +518,10 @@
     .animate-backdrop-in,
     .animate-glow-breathe,
     .animate-scroll-bounce,
+    .animate-marquee,
+    .animate-badge-float-a,
+    .animate-badge-float-b,
+    .animate-pulse-dot,
     [style*="emblem-float"] {
         animation: none !important;
     }

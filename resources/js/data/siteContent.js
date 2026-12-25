@@ -723,3 +723,79 @@ export const TESTIMONIALS = [
         role: 'Mahasiswa — Klien Dokumen',
     },
 ];
+
+/**
+ * ============================================================================
+ * 5. DAFTAR 5 LAYANAN UTAMA (BERANDA) — BAHASA SEDERHANA UNTUK ORANG AWAM
+ * ============================================================================
+ */
+export const HOME_SERVICE_LIST = [
+    {
+        id: 'video',
+        name: 'Edit Video & Konten',
+        badge: 'Video & Film',
+        startPrice: 'Mulai Rp 40.000',
+        desc: 'Edit video TikTok, Reels, tugas kuliah, company profile, hingga highlight acara agar rapi dan enak ditonton.',
+        bestFor: 'Kreator, UMKM, Tugas Kuliah, Acara',
+    },
+    {
+        id: 'website',
+        name: 'Buat Website & Aplikasi',
+        badge: 'Website & App',
+        startPrice: 'Mulai Rp 100.000',
+        desc: 'Buat halaman promosi, website usaha, toko online, portofolio, aplikasi Android, sampai proyek Arduino.',
+        bestFor: 'Usaha UMKM, Startup, Mahasiswa IT',
+    },
+    {
+        id: 'desain',
+        name: 'Desain Logo, Poster & Edit Foto',
+        badge: 'Desain & Foto',
+        startPrice: 'Mulai Rp 10.000',
+        desc: 'Desain logo usaha, poster promo, daftar menu, thumbnail YouTube, edit warna foto, dan hapus background.',
+        bestFor: 'UMKM Kuliner, Online Shop, YouTuber',
+    },
+    {
+        id: 'sewa',
+        name: 'Sewa Alat Konten & Studio',
+        badge: 'Sewa Peralatan',
+        startPrice: 'Mulai Rp 5.000/hari',
+        desc: 'Sewa tripod, mic clip-on, mic podcast, ring light, dan lampu studio — langsung siap pakai tanpa perlu beli mahal.',
+        bestFor: 'Syuting Tugas, Podcast, Foto Produk',
+    },
+    {
+        id: 'dokumen',
+        name: 'Bantuan CV, PPT & Dokumen',
+        badge: 'Dokumen & Akademik',
+        startPrice: 'Mulai Rp 10.000',
+        desc: 'Pembuatan CV kerja rapi, desain slide presentasi menarik, perapian makalah, dan cek plagiasi.',
+        bestFor: 'Mahasiswa, Pelamar Kerja, Umum',
+    },
+];
+
+/**
+ * ============================================================================
+ * 6. FAQ DENGAN JAWABAN LENGKAP & JELAS (UNTUK ORANG AWAM)
+ * ============================================================================
+ */
+export const FAQ_ITEMS = [
+    {
+        q: 'Apakah boleh tanya-tanya dulu sebelum memesan?',
+        a: 'Tentu saja! Konsultasi via WhatsApp 100% gratis. Ceritakan saja kebutuhan dan budget Anda, admin kami bantu pilihkan paket yang paling pas tanpa paksaan.',
+    },
+    {
+        q: 'Bagaimana cara pembayarannya? Harus langsung lunas?',
+        a: 'Tidak harus langsung bayar saat chat. Setelah konsep & harga disepakati, untuk proyek di bawah Rp 300.000 pembayaran dilakukan sesuai kesepakatan, sedangkan proyek di atas Rp 300.000 cukup DP 50% di awal atau bisa dicicil 2 kali.',
+    },
+    {
+        q: 'Kalau hasilnya masih ada yang kurang pas, apakah bisa revisi?',
+        a: 'Bisa! Setiap paket sudah termasuk kuota revisi (bahkan di Paket Max revisi sampai puas). Anda tinggal kirim catatan bagian mana yang mau diperbaiki lewat WhatsApp.',
+    },
+    {
+        q: 'Apakah ada diskon untuk mahasiswa atau pelanggan lama?',
+        a: 'Ada! Mahasiswa cukup kirim foto KTM untuk dapat diskon 10%. Pelanggan yang pesan ulang dapat diskon 5%, dan ajak teman masing-masing dapat potongan Rp 5.000.',
+    },
+    {
+        q: 'Bagaimana alur pemesanannya dari awal sampai selesai?',
+        a: 'Sangat mudah: (1) Pilih kategori layanan & klik paket yang diinginkan, (2) Klik tombol Pesan via WhatsApp, (3) Diskusikan kebutuhan & jadwal bersama admin, (4) Kami kerjakan, kirim hasil, revisi bila perlu, selesai!',
+    },
+];

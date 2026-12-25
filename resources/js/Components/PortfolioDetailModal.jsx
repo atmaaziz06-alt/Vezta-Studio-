@@ -125,7 +125,7 @@ export default function PortfolioDetailModal({ project, onClose }) {
                         {project.deliverables?.length > 0 && (
                             <div className="mt-5">
                                 <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-dark">
-                                    Hasil &amp; Deliverables
+                                    Yang Dikerjakan &amp; Didapatkan
                                 </p>
                                 <ul className="grid gap-2 sm:grid-cols-2">
                                     {project.deliverables.map((item, idx) => (
@@ -143,8 +143,8 @@ export default function PortfolioDetailModal({ project, onClose }) {
 
                         {project.tools?.length > 0 && (
                             <div className="mt-5">
-                                <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
-                                    Tools Digunakan
+                                <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">
+                                    Aplikasi yang Dipakai
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                     {project.tools.map((tool) => (

@@ -8,93 +8,131 @@ import { SITE_CONFIG, buildWaUrl } from '../data/siteContent';
 const KEUNGGULAN = [
     {
         icon: '💰',
-        title: 'Harga Ramah Mahasiswa',
-        desc: 'Paket dan harga dirancang khusus untuk budget mahasiswa & UMKM. Ada diskon KTM 10%, referral, dan cicilan untuk project besar.',
+        title: 'Harga Jelas & Ramah Kantong',
+        desc: 'Semua estimasi harga terbuka di website. Mahasiswa dapat diskon 10% (cukup tunjukkan KTM) dan proyek besar bisa dicicil 2x.',
     },
     {
         icon: '⏰',
-        title: 'Pengerjaan Tepat Deadline',
-        desc: 'Deadline tugas atau event tidak bisa diganggu gugat. Kami kerja sesuai jadwal — bahkan lebih cepat bila memungkinkan.',
+        title: 'Selesai Tepat Waktu',
+        desc: 'Punya deadline tugas, presentasi, atau acara? Kami bantu kerjakan sesuai jadwal yang disepakati.',
     },
     {
         icon: '💬',
-        title: 'Komunikatif & Revisi Mudah',
-        desc: 'Semua koordinasi lewat WhatsApp. Revisi cepat dan praktis tanpa form formal atau meeting yang ribet.',
+        title: 'Komunikasi Santai via WhatsApp',
+        desc: 'Tidak perlu isi formulir ribet. Cukup chat WhatsApp dengan bahasa sehari-hari, admin kami siap membantu.',
     },
     {
-        icon: '🎓',
-        title: 'Fokus di Setiap Bidang',
-        desc: 'Setiap layanan ditangani dengan standar rapi dan terstruktur — mulai dari video, website, desain, sewa alat, hingga dokumen.',
+        icon: '✨',
+        title: 'Bisa Revisi Sampai Cocok',
+        desc: 'Kalau hasil pertama masih ada yang kurang pas, Anda bisa kirim catatan perbaikan agar hasil akhirnya sesuai harapan.',
     },
 ];
 
 const LANGKAH = [
     {
         n: 1,
-        title: 'Pilih Layanan di Katalog',
-        desc: 'Tentukan kategori (video, website, desain, sewa alat, dokumen), lalu klik tombol pesan untuk langsung terhubung ke WhatsApp Admin.',
+        title: 'Buka Daftar Harga',
+        desc: 'Klik menu "Layanan & Harga", lalu pilih kategori yang Anda butuhkan (video, website, desain, sewa alat, atau dokumen).',
     },
     {
         n: 2,
-        title: 'Diskusi Konsep / Jadwal Sewa',
-        desc: 'Cocokkan brief, budget, dan timeline. Untuk sewa alat, tentukan tanggal ambil-kembali dan lokasi.',
+        title: 'Chat Admin di WhatsApp',
+        desc: 'Klik kartu paket lalu tekan tombol WhatsApp. Tanya-tanya dulu 100% gratis, belum harus langsung bayar.',
     },
     {
         n: 3,
-        title: 'Pengerjaan / Pengambilan Alat',
-        desc: 'Kami mulai eksekusi — editing, koding, desain, atau persiapan kit sewa sesuai jadwal yang disepakati.',
+        title: 'Kirim Bahan & Sepakati Jadwal',
+        desc: 'Kirim bahan (video, foto, teks, atau tanggal sewa alat) dan sepakati waktu pengerjaan bersama admin.',
     },
     {
         n: 4,
-        title: 'Revisi & Selesai',
-        desc: 'Terima hasil, minta revisi bila perlu, dan kembalikan alat sesuai jadwal. Selesai — siap posting atau presentasi.',
+        title: 'Terima Hasil & Revisi',
+        desc: 'Kami kirim hasilnya lewat WhatsApp / link unduh. Kalau ada revisi tinggal sampaikan — beres & siap dipakai!',
     },
 ];
 
 export default function About() {
     const waMainUrl = buildWaUrl(
-        'Halo Vezta Studio! Saya mau konsultasi kebutuhan project / tugas / sewa alat saya.'
+        'Halo Admin Vezta Studio! Saya mau tanya-tanya cara pesan layanan di website.'
     );
 
     return (
         <Layout>
-            {/* ===== Blok 1: Hero About ===== */}
-            <section className="relative overflow-hidden bg-navy-dark py-16 sm:py-24 md:py-28">
+            {/* ===== Blok 1: Hero ===== */}
+            <section className="relative overflow-hidden bg-navy-dark py-16 sm:py-22 md:py-24">
                 <div className="hero-grid absolute inset-0 opacity-25" />
                 <EmblemField className="opacity-35" />
 
                 <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-                    <p className="animate-hero-1 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.35em] text-champagne/80">
-                        Tentang Kami
+                    <p className="animate-hero-1 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne/85">
+                        Tentang &amp; Panduan Pemesanan
                     </p>
-                    <h1 className="animate-hero-2 mb-5 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-5xl lg:text-6xl">
-                        Satu Tempat untuk Semua Kebutuhan Kreatif, Digital &amp; Akademik
+                    <h1 className="animate-hero-2 mb-5 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-5xl">
+                        Cara Pesan Mudah, Tanpa Ribet untuk Siapa Saja
                     </h1>
                     <p className="animate-hero-3 text-sm leading-relaxed text-ivory/75 sm:text-base md:text-lg">
-                        Vezta Studio hadir membantu mahasiswa, kreator muda, dan UMKM lewat 5
-                        layanan terpadu — video &amp; film, website &amp; aplikasi, desain &amp;
-                        foto, sewa peralatan, sampai bantuan dokumen &amp; akademik.
+                        Vezta Studio membantu mahasiswa, pelaku UMKM, dan masyarakat umum lewat
+                        5 layanan praktis: edit video, pembuatan website, desain &amp; foto,
+                        sewa peralatan konten, serta dokumen akademik.
                     </p>
                 </div>
             </section>
 
-            {/* ===== Blok 2: Keunggulan ===== */}
-            <section className="bg-ivory py-14 sm:py-20 md:py-24">
+            {/* ===== Blok 2: Panduan Cara Pesan 4 Langkah ===== */}
+            <section className="bg-ivory py-14 sm:py-20">
                 <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <Reveal>
                         <div className="mb-10 text-center md:mb-12">
-                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne-dark">
-                                Kenapa Vezta Studio
+                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne-dark">
+                                Panduan Langkah Demi Langkah
+                            </p>
+                            <h2 className="mb-3 font-display text-2xl font-bold text-navy sm:text-3xl md:text-4xl">
+                                Alur Pesan 4 Langkah Sederhana
+                            </h2>
+                            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-charcoal/70">
+                                Berlaku untuk semua layanan — edit video, buat website, desain,
+                                dokumen, maupun sewa alat.
+                            </p>
+                        </div>
+                    </Reveal>
+
+                    <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {LANGKAH.map((step, i) => (
+                            <Reveal key={step.n} delay={i * 40}>
+                                <div className="card-interactive flex h-full flex-col items-start gap-3 rounded-2xl border border-charcoal/15 bg-ivory p-6 shadow-sm hover:border-champagne/50 hover:shadow-md">
+                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-champagne">
+                                        {step.n}
+                                    </div>
+                                    <h3 className="font-display text-lg font-bold text-navy">
+                                        {step.title}
+                                    </h3>
+                                    <p className="text-sm leading-relaxed text-charcoal/75">
+                                        {step.desc}
+                                    </p>
+                                </div>
+                            </Reveal>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ===== Blok 3: Keunggulan ===== */}
+            <section className="border-t border-charcoal/10 bg-ivory-dark/30 py-14 sm:py-20">
+                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                    <Reveal>
+                        <div className="mb-10 text-center md:mb-12">
+                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne-dark">
+                                Kenapa Pilih Vezta Studio
                             </p>
                             <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl md:text-4xl">
-                                Dibuat untuk Kebutuhan Nyata
+                                Nyaman Dipakai, Jelas Harganya
                             </h2>
                         </div>
                     </Reveal>
 
                     <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {KEUNGGULAN.map((item, i) => (
-                            <Reveal key={i} delay={i * 50}>
+                            <Reveal key={i} delay={i * 40}>
                                 <div className="card-interactive flex h-full flex-col rounded-2xl border border-charcoal/15 bg-ivory p-6 shadow-sm hover:border-champagne/50 hover:shadow-md">
                                     <div className="mb-4 text-3xl">{item.icon}</div>
                                     <h3 className="mb-2 font-display text-lg font-bold text-navy">
@@ -110,80 +148,38 @@ export default function About() {
                 </div>
             </section>
 
-            {/* ===== Blok 3: Alur Kerja ===== */}
-            <section className="border-t border-charcoal/10 bg-ivory-dark/30 py-14 sm:py-20 md:py-24">
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                    <Reveal>
-                        <div className="mb-10 text-center md:mb-12">
-                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne-dark">
-                                Cara Pesan
-                            </p>
-                            <h2 className="mb-3 font-display text-2xl font-bold text-navy sm:text-3xl md:text-4xl">
-                                Alur Kerja 4 Langkah
-                            </h2>
-                            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-charcoal/65">
-                                Berlaku untuk semua layanan — jasa, produksi, maupun sewa alat.
-                                Prosesnya singkat dan mudah dipantau via WhatsApp.
-                            </p>
-                        </div>
-                    </Reveal>
-
-                    <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                        {LANGKAH.map((step, i) => (
-                            <Reveal key={step.n} delay={i * 50}>
-                                <div className="card-interactive flex h-full flex-col items-start gap-3 rounded-2xl border border-charcoal/15 bg-ivory p-6 shadow-sm hover:border-champagne/50 hover:shadow-md">
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-champagne font-display text-lg font-bold text-navy">
-                                        {step.n}
-                                    </div>
-                                    <h3 className="font-display text-lg font-semibold text-navy">
-                                        {step.title}
-                                    </h3>
-                                    <p className="text-sm leading-relaxed text-charcoal/75">
-                                        {step.desc}
-                                    </p>
-                                </div>
-                            </Reveal>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* ===== Blok 4: Kontak & Sosial ===== */}
-            <section className="relative overflow-hidden bg-navy-dark py-16 sm:py-20 md:py-24">
+            <section className="relative overflow-hidden bg-navy-dark py-16 sm:py-20">
                 <div className="hero-grid absolute inset-0 opacity-20" />
                 <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
                     <Reveal>
-                        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne/80">
-                            Hubungi Kami
+                        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne/85">
+                            Siap Dibantu Sekarang
                         </p>
-                        <h2 className="mb-6 font-display text-2xl font-bold text-ivory sm:text-3xl md:text-4xl">
-                            Siap Mulai Project?
+                        <h2 className="mb-4 font-display text-2xl font-bold text-ivory sm:text-3xl md:text-4xl">
+                            Ada yang Mau Ditanyakan? Langsung Chat Admin!
                         </h2>
+                        <p className="mb-8 text-sm text-ivory/70 sm:text-base">
+                            Konsultasi 100% gratis. Anda juga bisa lihat daftar harga dulu sebelum
+                            menghubungi kami.
+                        </p>
 
                         <div className="flex flex-col items-center gap-6">
-                            <MagneticButton
-                                href={waMainUrl}
-                                target="_blank"
-                                className="bg-champagne px-8 py-3.5 text-sm font-semibold text-navy shadow-xl shadow-champagne/20 hover:bg-champagne-light sm:px-10 sm:py-4 sm:text-base"
-                            >
-                                <span className="flex items-center justify-center gap-2">
-                                    <svg
-                                        width="20"
-                                        height="20"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.8"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        aria-hidden="true"
-                                        className="shrink-0"
-                                    >
-                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                                    </svg>
-                                    <span>WhatsApp Admin ({SITE_CONFIG.waNumber})</span>
-                                </span>
-                            </MagneticButton>
+                            <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+                                <MagneticButton
+                                    href={waMainUrl}
+                                    target="_blank"
+                                    className="w-full bg-champagne px-8 py-3.5 text-sm font-semibold text-navy shadow-xl shadow-champagne/20 hover:bg-champagne-light sm:w-auto sm:text-base"
+                                >
+                                    <span>Chat Admin WA ({SITE_CONFIG.waNumber})</span>
+                                </MagneticButton>
+                                <MagneticButton
+                                    href="/layanan/katalog"
+                                    className="w-full border border-champagne/50 px-7 py-3.5 text-sm font-semibold text-ivory hover:bg-champagne/10 sm:w-auto sm:text-base"
+                                >
+                                    <span>Lihat Daftar Harga</span>
+                                </MagneticButton>
+                            </div>
 
                             <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-ivory/75">
                                 <a

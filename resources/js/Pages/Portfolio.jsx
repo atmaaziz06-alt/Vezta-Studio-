@@ -56,16 +56,17 @@ export default function Portfolio() {
                 <EmblemField className="opacity-35" />
 
                 <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-                    <p className="animate-hero-1 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.35em] text-champagne/80">
-                        Portofolio
+                    <p className="animate-hero-1 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne/85">
+                        Hasil Karya Kami
                     </p>
-                    <h1 className="animate-hero-2 mb-4 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-5xl lg:text-6xl">
-                        Karya untuk Mahasiswa &amp; Kreator
+                    <h1 className="animate-hero-2 mb-4 font-display text-3xl font-extrabold tracking-tight text-ivory sm:text-5xl">
+                        Contoh Proyek yang Sudah Kami Kerjakan
                     </h1>
-                    <p className="animate-hero-3 mx-auto max-w-2xl text-sm leading-relaxed text-ivory/70 sm:text-base md:text-lg">
-                        Dari editing video, website responsif, desain logo UMKM, hingga sewa
-                        peralatan dan dokumen akademik. Klik kartu mana saja untuk melihat
-                        detail lengkap atau akses langsung file aslinya.
+                    <p className="animate-hero-3 mx-auto max-w-2xl text-sm leading-relaxed text-ivory/75 sm:text-base md:text-lg">
+                        Pilih kategori di bawah untuk melihat contoh sesuai kebutuhan Anda.
+                        Klik kartu untuk melihat detail lengkap, atau klik tombol{' '}
+                        <strong className="text-champagne">File Asli ↗</strong> untuk langsung
+                        membuka hasilnya.
                     </p>
                 </div>
             </section>
@@ -86,11 +87,11 @@ export default function Portfolio() {
                 <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="mb-8 flex flex-col items-start gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
                         <div>
-                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-champagne-dark">
-                                Lihat Karya Kami
+                            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne-dark">
+                                Saring Berdasarkan Kategori
                             </p>
                             <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl md:text-4xl">
-                                Project Pilihan
+                                Daftar Hasil Karya
                             </h2>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -241,29 +242,21 @@ export default function Portfolio() {
                             website, desain UMKM, sampai sewa alat. Kami bantu carikan solusi
                             yang paling pas buat kamu.
                         </p>
-                        <MagneticButton
-                            href={waConsultUrl}
-                            target="_blank"
-                            className="bg-champagne px-8 py-3.5 text-sm font-semibold text-navy shadow-xl shadow-champagne/20 hover:bg-champagne-light sm:px-10 sm:py-4 sm:text-base"
-                        >
-                            <span className="flex items-center justify-center gap-2">
-                                <svg
-                                    width="20"
-                                    height="20"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                    className="shrink-0"
-                                >
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                                </svg>
-                                <span>Konsultasi via WhatsApp</span>
-                            </span>
-                        </MagneticButton>
+                        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+                            <MagneticButton
+                                href={waConsultUrl}
+                                target="_blank"
+                                className="w-full bg-champagne px-8 py-3.5 text-sm font-semibold text-navy shadow-xl shadow-champagne/20 hover:bg-champagne-light sm:w-auto sm:text-base"
+                            >
+                                <span>Tanya Admin Gratis via WhatsApp</span>
+                            </MagneticButton>
+                            <MagneticButton
+                                href="/layanan/katalog"
+                                className="w-full border border-champagne/50 px-7 py-3.5 text-sm font-semibold text-ivory hover:bg-champagne/10 sm:w-auto sm:text-base"
+                            >
+                                <span>Lihat Daftar Harga</span>
+                            </MagneticButton>
+                        </div>
                     </Reveal>
                 </div>
             </section>
