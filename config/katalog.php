@@ -33,7 +33,7 @@ return [
 
     'title' => 'Katalog Layanan & Harga',
     'subtitle' => 'Harga bersahabat untuk mahasiswa dan UMKM. Mahasiswa dengan KTM dapat diskon 10%.',
-    'waNumber' => '089620073008',
+    'waNumber' => '089653594426',
     'instagram' => '@veztastudio',
 
     'discounts' => [

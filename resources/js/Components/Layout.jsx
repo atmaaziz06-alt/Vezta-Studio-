@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import Cursor from './Cursor';
-
-const WA_NUMBER = '6289620073008';
+import { SITE_CONFIG, buildWaUrl } from '../data/siteContent';
 
 export default function Layout({ children }) {
     const { url } = usePage();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const progressRef = useRef(null);
+
+    const pathname = url.split('?')[0];
 
     const navItems = [
         { label: 'Beranda', href: '/', exact: true },
@@ -16,52 +17,97 @@ export default function Layout({ children }) {
     ];
 
     const isActive = (item) =>
-        item.exact ? url === item.href : url.startsWith(item.href);
+        item.exact ? pathname === item.href : pathname.startsWith(item.href);
+
+    // Zero-rerender GPU scroll progress bar
+    useEffect(() => {
+        const bar = progressRef.current;
+        if (!bar) return;
+
+        let ticking = false;
+        const update = () => {
+            const doc = document.documentElement;
+            const scrollable = doc.scrollHeight - window.innerHeight;
+            const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+            bar.style.transform = `scaleX(${progress})`;
+            ticking = false;
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, [pathname]);
+
+    const waHref = buildWaUrl('Halo Vezta Studio, saya ingin memesan jasa di website Anda.');
 
     return (
-        <div className="min-h-screen bg-ivory">
-            <Cursor />
-            <header className="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-charcoal/40">
+        <div className="flex min-h-screen flex-col bg-ivory">
+            <header className="sticky top-0 z-50 border-b border-charcoal/40 bg-navy">
+                {/* Scroll progress hairline */}
+                <div
+                    ref={progressRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 right-0 top-0 h-[2px] origin-left bg-gradient-to-r from-champagne-dark via-champagne to-champagne-light"
+                    style={{ transform: 'scaleX(0)' }}
+                />
+
                 <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-16 items-center justify-between">
-                        <Link href="/" className="flex items-center gap-2">
-                            <span className="font-display text-2xl font-bold tracking-tight text-ivory">
-                                Vezta<span className="text-champagne">Studio</span>
+                    <div className="flex h-16 items-center justify-between gap-4">
+                        <Link
+                            href="/"
+                            className="group flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]"
+                        >
+                            <span className="font-display text-xl font-bold tracking-tight text-ivory sm:text-2xl">
+                                Vezta<span className="text-champagne transition-colors group-hover:text-champagne-light">Studio</span>
                             </span>
                         </Link>
 
-                        {/* desktop nav */}
-                        <nav className="hidden md:flex items-center gap-8">
-                            {navItems.map((item) => (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    className={`text-sm font-medium transition-colors ${
-                                        isActive(item)
-                                            ? 'text-champagne'
-                                            : 'text-ivory/70 hover:text-ivory'
-                                    }`}
-                                >
-                                    {item.label}
-                                </Link>
-                            ))}
+                        {/* desktop & tablet landscape nav */}
+                        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+                            {navItems.map((item) => {
+                                const active = isActive(item);
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        prefetch
+                                        className={`nav-link text-sm font-medium transition-colors ${
+                                            active
+                                                ? 'nav-link-active text-champagne'
+                                                : 'text-ivory/75 hover:text-ivory'
+                                        }`}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                );
+                            })}
                         </nav>
 
                         <div className="hidden md:block">
-                            <Link
-                                href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Vezta Studio, saya ingin memesan jasa di website Anda.')}`}
+                            <a
+                                href={waHref}
                                 target="_blank"
-                                className="rounded-full bg-champagne px-5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-champagne-light"
+                                rel="noopener noreferrer"
+                                className="btn-animated inline-flex items-center gap-1.5 rounded-full bg-champagne px-5 py-2 text-sm font-semibold text-navy shadow-md shadow-champagne/15 hover:bg-champagne-light hover:shadow-lg hover:shadow-champagne/25"
                             >
-                                Pesan Sekarang
-                            </Link>
+                                <span>Pesan Sekarang</span>
+                            </a>
                         </div>
 
                         {/* mobile menu button */}
                         <button
-                            className="md:hidden text-ivory"
+                            type="button"
+                            className="btn-pill flex h-10 w-10 items-center justify-center rounded-lg text-ivory hover:bg-ivory/10 md:hidden"
                             onClick={() => setMobileOpen((v) => !v)}
                             aria-label="Buka menu"
+                            aria-expanded={mobileOpen}
                         >
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                                 {mobileOpen
@@ -74,42 +120,62 @@ export default function Layout({ children }) {
 
                 {/* mobile menu */}
                 {mobileOpen && (
-                    <nav className="md:hidden border-t border-charcoal/30 bg-navy px-4 py-4">
-                        <div className="flex flex-col gap-3">
+                    <nav className="animate-page-in border-t border-charcoal/30 bg-navy px-4 py-4 md:hidden">
+                        <div className="flex flex-col gap-1">
                             {navItems.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}
+                                    prefetch
                                     onClick={() => setMobileOpen(false)}
-                                    className={`text-sm font-medium ${
-                                        isActive(item) ? 'text-champagne' : 'text-ivory/70'
+                                    className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                                        isActive(item)
+                                            ? 'bg-champagne/15 text-champagne'
+                                            : 'text-ivory/80 hover:bg-ivory/5 hover:text-ivory'
                                     }`}
                                 >
                                     {item.label}
                                 </Link>
                             ))}
-                            <Link
-                                href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Vezta Studio, saya ingin memesan jasa di website Anda.')}`}
+                            <a
+                                href={waHref}
                                 target="_blank"
-                                className="mt-2 rounded-full bg-champagne px-5 py-2.5 text-center text-sm font-semibold text-navy"
+                                rel="noopener noreferrer"
+                                onClick={() => setMobileOpen(false)}
+                                className="btn-animated mt-3 rounded-full bg-champagne px-5 py-3 text-center text-sm font-semibold text-navy hover:bg-champagne-light"
                             >
-                                Pesan Sekarang
-                            </Link>
+                                Pesan Sekarang · WA Admin
+                            </a>
                         </div>
                     </nav>
                 )}
             </header>
 
-            <main>{children}</main>
+            <main key={pathname} className="animate-page-in flex-1">
+                {children}
+            </main>
 
             <footer className="border-t border-charcoal/30 bg-navy">
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
-                    <div className="flex flex-col md:flex-row justify-between gap-4 items-center">
-                        <span className="text-sm font-semibold text-ivory">
-                            Vezta Studio
-                        </span>
+                <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+                    <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+                        <div>
+                            <span className="font-display text-base font-bold text-ivory">
+                                Vezta<span className="text-champagne">Studio</span>
+                            </span>
+                            <p className="mt-1 text-xs text-ivory/50">
+                                WhatsApp Admin:{' '}
+                                <a
+                                    href={waHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-champagne transition-colors hover:text-champagne-light hover:underline"
+                                >
+                                    {SITE_CONFIG.waNumber}
+                                </a>
+                            </p>
+                        </div>
                         <span className="text-xs text-ivory/50">
-                            © {new Date().getFullYear()} Vezta Studio. All rights reserved.
+                            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
                         </span>
                     </div>
                 </div>
